@@ -11,10 +11,3 @@ search:
   formats:
     - html
     - json
-
-engines:
-  # Tor onion search engines — require a Tor SOCKS proxy we don't have
-  - name: ahmia
-    disabled: true
-  - name: torch
-    disabled: true
