@@ -73,6 +73,9 @@ def _ytdlp_download(url: str, output_dir: Path) -> DownloadResult:
         "noplaylist": True,
         "format": f"best[filesize<{MAX_BYTES}]/bestvideo[filesize<{MAX_BYTES}]+bestaudio[filesize<{MAX_BYTES}]/best",
         "merge_output_format": "mp4",
+        # Enable node alongside the default deno; required to solve YouTube's
+        # JS signature/n-challenges when deno is not installed.
+        "js_runtimes": {"node": ""},
     }
     if _cookies_file_path:
         ydl_opts["cookiefile"] = str(_cookies_file_path)
@@ -182,6 +185,7 @@ def _ytdlp_download_audio(url: str, output_dir: Path) -> DownloadResult:
                 "preferredquality": "192",
             }
         ],
+        "js_runtimes": {"node": ""},
     }
     if _cookies_file_path:
         ydl_opts["cookiefile"] = str(_cookies_file_path)
