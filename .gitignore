@@ -16,3 +16,7 @@ data
 .ruff_cache/
 .mypy_cache/
 github-analytics-deep-dive.md
+
+# SearXNG runtime config — managed on the VPS, container chowns these files
+searxng/settings.yml
+searxng/limiter.toml
