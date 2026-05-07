@@ -8,6 +8,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from config import settings as config
+from services.download_service import init_cookies
 from services.google_auth import init_vault
 from utils.logger import get_logger
 from utils.metrics import bot_ready, guild_count, start_metrics_server
@@ -106,6 +107,7 @@ async def main():
         logger.info("Using local secrets (dev mode)")
 
     init_vault(secret_svc)
+    init_cookies(secret_svc.get_ytdlp_cookies())
 
     start_metrics_server(config.METRICS_PORT)
     logger.info(f"Prometheus metrics server started on port {config.METRICS_PORT}")

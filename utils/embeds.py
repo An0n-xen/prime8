@@ -100,8 +100,9 @@ def event_list_embed(events: list[dict], days: int = 7) -> discord.Embed:
 
 def new_event_notification_embed(event: dict) -> discord.Embed:
     """Build a notification embed for a newly detected calendar event."""
+    title = "🔁 New Recurring Meeting" if event.get("recurring") else "🔔 New Meeting Scheduled"
     embed = discord.Embed(
-        title="🔔 New Meeting Scheduled",
+        title=title,
         description=event.get("summary", "Untitled event"),
         color=0xFBBC04,  # Google yellow
         url=event.get("link", ""),

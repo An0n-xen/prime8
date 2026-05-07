@@ -30,6 +30,13 @@ class LocalSecretService:
         with open(creds_path) as f:
             return json.load(f)
 
+    def get_ytdlp_cookies(self) -> str | None:
+        """Return Netscape-format cookies.txt content for yt-dlp, or None if unset."""
+        cookies_path = config.BASE_DIR / "data" / "cookies.txt"
+        if not cookies_path.exists():
+            return None
+        return cookies_path.read_text()
+
     def get_user_token(self, user_id: int) -> dict | None:
         token_file = config.TOKEN_PATH / f"{user_id}.json"
         if not token_file.exists():
