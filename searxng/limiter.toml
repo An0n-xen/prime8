@@ -1,0 +1,3 @@
+# SearXNG bot-detection limiter config.
+# Empty because server.limiter is false in settings.yml — file just needs to
+# exist to silence the "missing config file" warning at startup.
