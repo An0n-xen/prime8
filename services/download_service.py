@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import shutil
+import tempfile
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -22,6 +23,24 @@ MAX_BYTES = config.DOWNLOAD_MAX_FILESIZE_MB * 1024 * 1024
 
 
 DISCORD_FILE_LIMIT = 25 * 1024 * 1024  # 25MB
+
+# Path to a Netscape-format cookies.txt for yt-dlp; populated by init_cookies().
+_cookies_file_path: Path | None = None
+
+
+def init_cookies(cookies_content: str | None) -> None:
+    """Write cookies content to a temp file so yt-dlp can read it via cookiefile."""
+    global _cookies_file_path
+    if not cookies_content:
+        logger.info("No yt-dlp cookies configured; YouTube downloads may be rate-limited or rejected")
+        return
+    tmp = tempfile.NamedTemporaryFile(
+        mode="w", suffix=".txt", prefix="ytdlp_cookies_", delete=False
+    )
+    tmp.write(cookies_content)
+    tmp.close()
+    _cookies_file_path = Path(tmp.name)
+    logger.info("yt-dlp cookies loaded -> %s", _cookies_file_path)
 
 
 @dataclass
@@ -55,6 +74,8 @@ def _ytdlp_download(url: str, output_dir: Path) -> DownloadResult:
         "format": f"best[filesize<{MAX_BYTES}]/bestvideo[filesize<{MAX_BYTES}]+bestaudio[filesize<{MAX_BYTES}]/best",
         "merge_output_format": "mp4",
     }
+    if _cookies_file_path:
+        ydl_opts["cookiefile"] = str(_cookies_file_path)
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=True)
@@ -162,6 +183,8 @@ def _ytdlp_download_audio(url: str, output_dir: Path) -> DownloadResult:
             }
         ],
     }
+    if _cookies_file_path:
+        ydl_opts["cookiefile"] = str(_cookies_file_path)
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=True)

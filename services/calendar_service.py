@@ -112,6 +112,10 @@ async def get_new_events_since(user_id: int, since: datetime) -> list[dict]:
     """
     Fetch events updated/created since a given timestamp.
     Used by the notification poller to detect new invites.
+
+    singleEvents stays False so a recurring series is returned as ONE master event
+    (with a `recurrence` field), not expanded into per-occurrence instances —
+    otherwise a weekly meeting fires ~52 separate notifications.
     """
     service = await credential_manager.get_calendar_service(user_id)
 
@@ -120,8 +124,7 @@ async def get_new_events_since(user_id: int, since: datetime) -> list[dict]:
         results = service.events().list(
             calendarId="primary",
             updatedMin=since.isoformat(),
-            singleEvents=True,
-            orderBy="startTime",
+            singleEvents=False,
             showDeleted=False,
         ).execute()
         google_api_calls.labels(service="calendar", method="get_new_events", status="success").inc()

@@ -230,6 +230,7 @@ class Notifications(commands.Cog):
                     ),
                     "organizer": event.get("organizer", {}).get("email", ""),
                     "link": event.get("htmlLink", ""),
+                    "recurring": bool(event.get("recurrence")),
                 }
                 embed = new_event_notification_embed(parsed)
                 await self._send_notification(user_id, embed, "event")

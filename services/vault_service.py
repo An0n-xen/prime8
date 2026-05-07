@@ -84,6 +84,15 @@ class VaultService:
             return json.loads(creds)
         return creds
 
+    def get_ytdlp_cookies(self) -> str | None:
+        """Return Netscape-format cookies.txt content for yt-dlp, or None if unset."""
+        try:
+            data = self.read_secret("prime8/cookies")
+        except InvalidPath:
+            return None
+        cookies = data.get("cookies_txt")
+        return cookies if cookies else None
+
     def get_user_token(self, user_id: int) -> dict | None:
         """Read a user's OAuth token from Vault. Returns None if not found."""
         try:

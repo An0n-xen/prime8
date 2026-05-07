@@ -12,6 +12,10 @@ COPY . .
 # ── Stage 2: Runtime ──
 FROM python:3.12-slim-bookworm
 
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --gid 1000 prime8 && \
     useradd --uid 1000 --gid prime8 --create-home prime8
 
