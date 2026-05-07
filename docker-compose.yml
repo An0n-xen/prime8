@@ -30,7 +30,7 @@ services:
     container_name: searxng
     restart: unless-stopped
     volumes:
-      - ./searxng:/etc/searxng:rw
+      - ./searxng:/etc/searxng:ro
     networks:
       - monitoring
     environment:
